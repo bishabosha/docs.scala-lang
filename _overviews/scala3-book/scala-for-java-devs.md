@@ -98,24 +98,25 @@ This section provides comparisons of features related to OOP-style classes and m
 
 ### Comments:
 
-<table>
-  <tbody>
-    <tr>
-      <td class="java-block">
-        <code>//
-        <br>/* ... */
-        <br>/** ... */</code>
-      </td>
-    </tr>
-    <tr>
-      <td class="scala-block">
-        <code>//
-        <br>/* ... */
-        <br>/** ... */</code>
-      </td>
-    </tr>
-  </tbody>
-</table>
+{% tabs java-comment %}
+{% tab 'Java' %}
+```java
+//
+/* ... */
+/** ... */
+```
+{% endtab %}
+{% endtabs %}
+
+{% tabs scala-comment %}
+{% tab 'Scala 2 and 3' %}
+```scala
+//
+/* ... */
+/** ... */
+```
+{% endtab %}
+{% endtabs %}
 
 ### OOP style class, primary constructor:
 
@@ -132,7 +133,7 @@ equivalent to the Scala code that follows it.
           <br>&nbsp; public String lastName;
           <br>&nbsp; public int age;
           <br>&nbsp; public Person(
-          <br>&nbsp;&nbsp;&nbsp; String firstName, 
+          <br>&nbsp;&nbsp;&nbsp; String firstName,
           <br>&nbsp;&nbsp;&nbsp; String lastName,
           <br>&nbsp;&nbsp;&nbsp; int age
           <br>&nbsp; ) {
@@ -152,7 +153,7 @@ equivalent to the Scala code that follows it.
           <br>&nbsp; var firstName: String,
           <br>&nbsp; var lastName: String,
           <br>&nbsp; var age: Int
-          <br>):&nbsp;&nbsp; 
+          <br>):&nbsp;&nbsp;
           <br>&nbsp; override def toString = s"$firstName $lastName is $age years old."
         </code>
       </td>
@@ -194,7 +195,7 @@ equivalent to the Scala code that follows it.
         <br>
         <br>&nbsp; // two-arg constructor
         <br>&nbsp; public Person(
-        <br>&nbsp;&nbsp;&nbsp; String firstName, 
+        <br>&nbsp;&nbsp;&nbsp; String firstName,
         <br>&nbsp;&nbsp;&nbsp; String lastName
         <br>&nbsp; ) {
         <br>&nbsp;&nbsp;&nbsp; this(firstName, lastName, 0);
@@ -214,14 +215,14 @@ equivalent to the Scala code that follows it.
         <br>&nbsp;&nbsp;&nbsp; def this() = this("", "", 0)
         <br>
         <br>&nbsp;&nbsp;&nbsp; // one-arg auxiliary constructor
-        <br>&nbsp;&nbsp;&nbsp; def this(firstName: String) = 
+        <br>&nbsp;&nbsp;&nbsp; def this(firstName: String) =
         <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this(firstName, "", 0)
         <br>
         <br>&nbsp;&nbsp;&nbsp; // two-arg auxiliary constructor
         <br>&nbsp;&nbsp;&nbsp; def this(
         <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;firstName: String,
         <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lastName: String
-        <br>&nbsp;&nbsp;&nbsp; ) = 
+        <br>&nbsp;&nbsp;&nbsp; ) =
         <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; this(firstName, lastName, 0)
         <br>
         <br>end Person</code>
@@ -744,7 +745,7 @@ Called a _ternary operator_ in Java:
   <tbody>
     <tr>
       <td class="java-block">
-        <code>List ints = 
+        <code>List ints =
         <br>&nbsp; ArrayList(1,2,3,4,5,6,7,8,9,10);
         <br>
         <br>for (int i: ints) {
@@ -779,7 +780,7 @@ Called a _ternary operator_ in Java:
     </tr>
     <tr>
       <td class="scala-block">
-        <code>val list = 
+        <code>val list =
         <br>&nbsp; for
         <br>&nbsp;&nbsp;&nbsp; i &lt;- 1 to 3
         <br>&nbsp; yield
@@ -830,11 +831,11 @@ Called a _ternary operator_ in Java:
         <code>String numAsString = "";
         <br>switch (i) {
         <br>&nbsp; case 1: case 3:
-        <br>&nbsp; case 5: case 7: case 9: 
+        <br>&nbsp; case 5: case 7: case 9:
         <br>&nbsp;&nbsp;&nbsp; numAsString = "odd";
         <br>&nbsp;&nbsp;&nbsp; break;
         <br>&nbsp; case 2: case 4:
-        <br>&nbsp; case 6: case 8: case 10: 
+        <br>&nbsp; case 6: case 8: case 10:
         <br>&nbsp;&nbsp;&nbsp; numAsString = "even";
         <br>&nbsp;&nbsp;&nbsp; break;
         <br>&nbsp; default:
@@ -945,7 +946,7 @@ Examples of how to create instances of immutable collections.
     <tr>
       <td class="java-block">
         <code>Map map = Map.of(
-        <br>&nbsp; "a", 1, 
+        <br>&nbsp; "a", 1,
         <br>&nbsp; "b", 2,
         <br>&nbsp; "c", 3
         <br>);</code>
@@ -954,8 +955,8 @@ Examples of how to create instances of immutable collections.
     <tr>
       <td class="scala-block">
         <code>val map = Map(
-        <br>&nbsp; "a" -&gt; 1, 
-        <br>&nbsp; "b" -&gt; 2, 
+        <br>&nbsp; "a" -&gt; 1,
+        <br>&nbsp; "b" -&gt; 2,
         <br>&nbsp; "c" -&gt; 3
         <br>)</code>
       </td>
@@ -1031,7 +1032,7 @@ This table shows the possible conversions:
     </tr>
   </tbody>
 </table>
-  
+
 
 
 ## Methods on collections classes
@@ -1042,7 +1043,7 @@ With the ability to treat Java collections as streams, Java and Scala now have m
 - `filter`
 - `forEach`/`foreach`
 - `findFirst`/`find`
-- `reduce`  
+- `reduce`
 
 If you’re used to using these methods with lambda expressions in Java, you’ll find it easy to use the same methods on Scala’s [collection classes][collections-classes].
 
@@ -1056,7 +1057,7 @@ Because developers tend to spend on the order of ten times as much time _reading
 
 ## Tuples
 
-Java tuples are created like this:  
+Java tuples are created like this:
 
 ```scala
 Pair<String, Integer> pair =
@@ -1070,7 +1071,7 @@ Quartet<String, Integer, Double,Person> triplet =
 
 Other Java tuple names are Quintet, Sextet, Septet, Octet, Ennead, Decade.
 
-Tuples of any size in Scala are created by putting the values inside parentheses, like this:  
+Tuples of any size in Scala are created by putting the values inside parentheses, like this:
 
 ```scala
 val a = ("eleven")
@@ -1079,7 +1080,7 @@ val c = ("eleven", 11, 11.0)
 val d = ("eleven", 11, 11.0, Person("Eleven"))
 ```
 
-  
+
 
 ## Enums
 
@@ -1158,7 +1159,7 @@ This section compares enumerations in Java and Scala.
         <br>&nbsp;&nbsp;&nbsp; this.radius = radius;
         <br>&nbsp; }
         <br>
-        <br>&nbsp; public static final double G = 
+        <br>&nbsp; public static final double G =
         <br>&nbsp;&nbsp;&nbsp; 6.67300E-11;
         <br>
         <br>&nbsp; private double mass() {
@@ -1170,7 +1171,7 @@ This section compares enumerations in Java and Scala.
         <br>&nbsp; }
         <br>
         <br>&nbsp; double surfaceGravity() {
-        <br>&nbsp;&nbsp;&nbsp; return G * mass / 
+        <br>&nbsp;&nbsp;&nbsp; return G * mass /
         <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(radius * radius);
         <br>&nbsp; }
         <br>
@@ -1187,7 +1188,7 @@ This section compares enumerations in Java and Scala.
     <tr>
       <td class="scala-block">
         <code>enum Planet(
-          <br>&nbsp; mass: Double, 
+          <br>&nbsp; mass: Double,
           <br>&nbsp; radius: Double
         <br>):
         <br>&nbsp; case Mercury extends <br>&nbsp;&nbsp;&nbsp; Planet(3.303e+23, 2.4397e6)
