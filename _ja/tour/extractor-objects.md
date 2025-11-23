@@ -40,13 +40,13 @@ customer1ID match {
 
 ```scala mdoc
 val customer2ID = CustomerID("Nico")
-val CustomerID(name) = customer2ID
+val CustomerID(name) = customer2ID: @unchecked
 println(name)  // prints Nico
 ```
 これは `val name = CustomerID.unapply(customer2ID).get`と同じです。
 
 ```scala mdoc
-val CustomerID(name2) = "--asdfasdfasdf"
+val CustomerID(name2) = "--asdfasdfasdf": @unchecked
 ```
 もし一致しない場合`scala.MatchError`が投げられます。
 

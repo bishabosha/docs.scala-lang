@@ -89,8 +89,8 @@ case class MyBool(x: Boolean) {
 
 ```scala
 case class MyBool(x: Boolean):
-  def and(that: MyBool): MyBool = if x then that else this
-  def or(that: MyBool): MyBool = if x then this else that
+  infix def and(that: MyBool): MyBool = if x then that else this
+  infix def or(that: MyBool): MyBool = if x then this else that
   def negate: MyBool = MyBool(!x)
 ```
 

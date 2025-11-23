@@ -300,7 +300,7 @@ El método principal (main) es el punto donde comienza la ejecución de un progr
 
 Usando un objeto, puedes definir el método principal de la siguiente forma:
 
-```scala mdoc
+```scala mdoc:fail
 object Main {
   def main(args: Array[String]): Unit =
     println("Hello, Scala developer!")

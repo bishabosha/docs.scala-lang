@@ -13,8 +13,8 @@ Qualquer método que tenha um único parâmetro pode ser usado como um *operador
 
 ```scala mdoc
 case class MyBool(x: Boolean) {
-  def and(that: MyBool): MyBool = if (x) that else this
-  def or(that: MyBool): MyBool = if (x) this else that
+  infix def and(that: MyBool): MyBool = if (x) that else this
+  infix def or(that: MyBool): MyBool = if (x) this else that
   def negate: MyBool = MyBool(!x)
 }
 ```

@@ -17,7 +17,7 @@ language: zh-cn
 
 Scala为Traversable, Iterable和Seq类中的迭代器提供了许多类似的方法。比如：这些类提供了foreach方法以便在迭代器返回的每个元素上执行指定的程序。使用foreach方法可以将上面的循环缩写为：
 
-    it foreach println
+    it.foreach(println)
 
 与往常一样，for表达式可以作为foreach、map、withFilter和flatMap表达式的替代语法，所以另一种打印出迭代器返回的所有元素的方式会是这样：
 
@@ -31,7 +31,7 @@ Scala为Traversable, Iterable和Seq类中的迭代器提供了许多类似的方
     it: Iterator[java.lang.String] = non-empty iterator
     scala> it.map(_.length)
     res1: Iterator[Int] = non-empty iterator
-    scala> res1 foreach println
+    scala> res1.foreach(println)
     1
     6
     2

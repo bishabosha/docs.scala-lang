@@ -39,14 +39,14 @@ customer1ID match {
 
 ```scala mdoc
 val customer2ID = CustomerID("Nico")
-val CustomerID(name) = customer2ID
+val CustomerID(name) = customer2ID: @unchecked
 println(name)  // prints Nico
 ```
 
 上面的代码等价于 `val name = CustomerID.unapply(customer2ID).get`。
 
 ```scala mdoc
-val CustomerID(name2) = "--asdfasdfasdf"
+val CustomerID(name2) = "--asdfasdfasdf": @unchecked
 ```
 
 如果没有匹配的值，会抛出 `scala.MatchError`：

@@ -51,7 +51,7 @@ class StringIterator(s: String) extends AbsIterator {
   private var i = 0
   def hasNext = i < s.length
   def next() = {
-    val ch = s charAt i
+    val ch = s.charAt(i)
     i += 1
     ch
   }
@@ -80,7 +80,7 @@ Pošto je `RichIterator` trejt, on ne mora implementirati apstraktne članove `A
 object StringIteratorTest extends App {
   class Iter extends StringIterator("Scala") with RichIterator
   val iter = new Iter
-  iter foreach println
+  iter.foreach(println)
 }
 ```
 

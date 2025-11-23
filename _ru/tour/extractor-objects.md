@@ -69,7 +69,7 @@ customer1ID match
 
 ```scala mdoc
 val customer2ID = CustomerID("Nico")
-val CustomerID(name) = customer2ID
+val CustomerID(name) = customer2ID: @unchecked
 println(name)  // выведет Nico
 ```
 
@@ -84,7 +84,7 @@ println(name)  // выведет Nico
 {% tab 'Scala 2 и 3' for=extractor-objects_use-case-2 %}
 
 ```scala mdoc
-val CustomerID(name2) = "--asdfasdfasdf"
+val CustomerID(name2) = "--asdfasdfasdf": @unchecked
 ```
 
 {% endtab %}

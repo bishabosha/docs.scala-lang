@@ -26,7 +26,7 @@ En el siguiente ejemplo definimos un método `sum` el cual computa la suma de un
     }
     object ImplicitTest extends App {
       implicit object StringMonoid extends Monoid[String] {
-        def add(x: String, y: String): String = x concat y
+        def add(x: String, y: String): String = x ++ y
         def unit: String = ""
       }
       implicit object IntMonoid extends Monoid[Int] {

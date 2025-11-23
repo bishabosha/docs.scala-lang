@@ -20,7 +20,7 @@ The most straightforward way to "step through" all the elements returned by an i
 
 Iterators in Scala also provide analogues of most of the methods that you find in the `Traversable`, `Iterable` and `Seq` classes. For instance, they provide a `foreach` method which executes a given procedure on each element returned by an iterator. Using `foreach`, the loop above could be abbreviated to:
 
-    it foreach println
+    it.foreach(println)
 
 As always, for-expressions can be used as an alternate syntax for expressions involving `foreach`, `map`, `withFilter`, and `flatMap`, so yet another way to print all elements returned by an iterator would be:
 
@@ -34,7 +34,7 @@ The other operations that Iterator has in common with `Traversable` have the sam
     it: Iterator[java.lang.String] = non-empty iterator
     scala> it.map(_.length)
     res1: Iterator[Int] = non-empty iterator
-    scala> res1 foreach println
+    scala> res1.foreach(println)
     1
     6
     2

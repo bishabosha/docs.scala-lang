@@ -17,7 +17,7 @@ Argumenty, które mogą być przekazywane jako parametry domniemane, można podz
 * W drugiej kolejności dobrane mogą być elementy modułów towarzyszących odpowiadających typom tych parametrów domniemanych, które są oznaczone jako `implicit`.
 
 W poniższym przykładzie zdefiniujemy metodę `sum`, która oblicza sumę listy elementów wykorzystując operacje `add` i `unit` obiektu `Monoid`. Należy dodać, że wartości domniemane nie mogą być zdefiniowane globalnie, tylko muszą być elementem pewnego modułu.
- 
+
 ```scala mdoc
 /** Ten przykład wykorzystuje strukturę z algebry abstrakcyjnej aby zilustrować działanie parametrów domniemanych. Półgrupa jest strukturą algebraiczną na zbiorze A z łączną operacją (czyli taką, która spełnia warunek: add(x, add(y, z)) == add(add(x, y), z)) nazwaną add, która łączy parę obiektów A by zwrócić inny obiekt A. */
 abstract class SemiGroup[A] {
@@ -30,7 +30,7 @@ abstract class Monoid[A] extends SemiGroup[A] {
 object ImplicitTest extends App {
   /** Aby zademonstrować jak działają parametry domniemane, najpierw zdefiniujemy monoidy dla łańcuchów znaków oraz liczb całkowitych. Słowo kluczowe implicit sprawia, że oznaczone nimi wartości mogą być użyte aby zrealizować parametry domniemane. */
   implicit object StringMonoid extends Monoid[String] {
-    def add(x: String, y: String): String = x concat y
+    def add(x: String, y: String): String = x ++ y
     def unit: String = ""
   }
   implicit object IntMonoid extends Monoid[Int] {

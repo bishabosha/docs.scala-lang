@@ -93,7 +93,7 @@ class StringIterator(s: String) extends AbsIterator {
   private var i = 0
   def hasNext = i < s.length
   def next() = {
-    val ch = s charAt i
+    val ch = s.charAt(i)
     i += 1
     ch
   }
@@ -108,7 +108,7 @@ class StringIterator(s: String) extends AbsIterator:
   private var i = 0
   def hasNext = i < s.length
   def next() =
-    val ch = s charAt i
+    val ch = s.charAt(i)
     i += 1
     ch
 ```

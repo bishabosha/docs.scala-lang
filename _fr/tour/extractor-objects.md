@@ -39,14 +39,14 @@ Sachant qu'une définition de valeur peut utiliser une décomposition pour intro
 
 ```scala mdoc
 val customer2ID = CustomerID("Nico")
-val CustomerID(name) = customer2ID
+val CustomerID(name) = customer2ID: @unchecked
 println(name)  // prints Nico
 ```
 
 C'est équivalent à `val name = CustomerID.unapply(customer2ID).get`.
 
 ```scala mdoc
-val CustomerID(name2) = "--asdfasdfasdf"
+val CustomerID(name2) = "--asdfasdfasdf": @unchecked
 ```
 
 S'il n'y a pas de correspondance, une `scala.MatchError` est levée :

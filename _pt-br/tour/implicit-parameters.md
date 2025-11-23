@@ -31,7 +31,7 @@ abstract class Monoid[A] extends SemiGroup[A] {
 object ImplicitTest extends App {
   /** Para mostrar como os parâmetros implícitos funcionam, primeiro definimos os monóides para strings e inteiros. A palavra-chave implicit indica que o objeto correspondente pode ser usado implicitamente, dentro deste escopo, como um parâmetro de uma função definia como implícita. */
   implicit object StringMonoid extends Monoid[String] {
-    def add(x: String, y: String): String = x concat y
+    def add(x: String, y: String): String = x ++ y
     def unit: String = ""
   }
   implicit object IntMonoid extends Monoid[Int] {

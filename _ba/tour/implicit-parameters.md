@@ -21,7 +21,7 @@ Argumenti koji se mogu proslijediti kao implicitni parametri spadaju u dvije kat
 
 U sljedećem primjeru definisaćemo metodu `sum` koja izračunava sumu liste elemenata koristeći `add` i `unit` operacije monoida.
 Molimo primijetite da implicitne vrijednosti ne mogu biti top-level, već moraju biti članovi templejta.
- 
+
 ```scala mdoc
 abstract class SemiGroup[A] {
   def add(x: A, y: A): A
@@ -31,7 +31,7 @@ abstract class Monoid[A] extends SemiGroup[A] {
 }
 object ImplicitTest extends App {
   implicit object StringMonoid extends Monoid[String] {
-    def add(x: String, y: String): String = x concat y
+    def add(x: String, y: String): String = x ++ y
     def unit: String = ""
   }
   implicit object IntMonoid extends Monoid[Int] {
@@ -51,13 +51,13 @@ Ovaj primjer koristi strukturu iz apstraktne algebre da pokaže kako implicitni 
 
 Monoid, modelovan s `Monoid` ovdje, je polugrupa s posebnim elementom `A`, zvanim `unit`, koji kada se kombinujes nekim drugim elementom `A` vraća taj drugi element.
 
-Da bismo pokazali kako implicitni parametri rade, prvo definišemo monoide `StringMonoid` i `IntMonoid` za stringove i integere, respektivno. 
+Da bismo pokazali kako implicitni parametri rade, prvo definišemo monoide `StringMonoid` i `IntMonoid` za stringove i integere, respektivno.
 Ključna riječ `implicit` kaže da se dati objekat može koristiti implicitno, unutar ovog domena, kao parametar funkcije obilježene s implicit.
 
-Metoda `sum` prima `List[A]` i vraća `A`, koji predstavlja rezultat primjene operacije monoida sukcesivno kroz cijelu listu. Navodeći parametar `m` implicitnim ovdje znači da samo moramo proslijediti `xs` parametar pri pozivu, pošto imamo `List[A]` znamo šta je tip `A` ustvari i stoga tip `Monoid[A]` se traži. 
+Metoda `sum` prima `List[A]` i vraća `A`, koji predstavlja rezultat primjene operacije monoida sukcesivno kroz cijelu listu. Navodeći parametar `m` implicitnim ovdje znači da samo moramo proslijediti `xs` parametar pri pozivu, pošto imamo `List[A]` znamo šta je tip `A` ustvari i stoga tip `Monoid[A]` se traži.
 Možemo implicitno naći bilo koji `val` ili `object` u trenutnom domenu koji ima taj tip i koristiti ga bez da ga navedemo eksplicitno.
 
-Napokon, zovemo `sum` dvaput, sa samo jednim parametrom svaki put. 
+Napokon, zovemo `sum` dvaput, sa samo jednim parametrom svaki put.
 Pošto je drugi parametar metode `sum`, `m`, implicitan, njegova vrijednost se traži u trenutnom domenu, bazirano na tipu monoida koji se traži, što znači da se oba izraza mogu izračunati potpuno.
 
 Ovo je izlaz navedenog Scala programa:

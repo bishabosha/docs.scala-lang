@@ -67,7 +67,7 @@ The class Vec has a method `+` which we used to add `vector1` and `vector2`. Usi
 
 {% tabs operators_4 class=tabs-scala-version %}
 {% tab 'Scala 2' for=operators_4 %}
-```scala mdoc
+```scala
 case class MyBool(x: Boolean) {
   def and(that: MyBool): MyBool = if (x) that else this
   def or(that: MyBool): MyBool = if (x) this else that
@@ -76,10 +76,10 @@ case class MyBool(x: Boolean) {
 ```
 {% endtab %}
 {% tab 'Scala 3' for=operators_4 %}
-```scala
+```scala mdoc
 case class MyBool(x: Boolean):
-  def and(that: MyBool): MyBool = if x then that else this
-  def or(that: MyBool): MyBool = if x then this else that
+  infix def and(that: MyBool): MyBool = if x then that else this
+  infix def or(that: MyBool): MyBool = if x then this else that
   def negate: MyBool = MyBool(!x)
 ```
 {% endtab %}

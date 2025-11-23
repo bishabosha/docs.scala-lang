@@ -66,7 +66,7 @@ Since a value definition can use a pattern to introduce a new variable, an extra
 {% tab 'Scala 2 and 3' for=extractor-objects_use-case-1 %}
 ```scala mdoc
 val customer2ID = CustomerID("Nico")
-val CustomerID(name) = customer2ID
+val CustomerID(name) = customer2ID: @unchecked
 println(name)  // prints Nico
 ```
 {% endtab %}
@@ -79,7 +79,7 @@ This is equivalent to `val name = CustomerID.unapply(customer2ID).get`.
 
 {% tab 'Scala 2 and 3' for=extractor-objects_use-case-2 %}
 ```scala mdoc
-val CustomerID(name2) = "--asdfasdfasdf"
+val CustomerID(name2) = "--asdfasdfasdf": @unchecked
 ```
 {% endtab %}
 

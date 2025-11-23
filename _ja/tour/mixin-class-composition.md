@@ -48,7 +48,7 @@ class StringIterator(s: String) extends AbsIterator {
   private var i = 0
   def hasNext = i < s.length
   def next() = {
-    val ch = s charAt i
+    val ch = s.charAt(i)
     i += 1
     ch
   }
@@ -71,7 +71,7 @@ trait RichIterator extends AbsIterator {
 ```scala mdoc
 class RichStringIter extends StringIterator("Scala") with RichIterator
 val richStringIter = new RichStringIter
-richStringIter foreach println
+richStringIter.foreach(println)
 ```
 新しいクラス`RichStringIter`は`StringIterator`をスーパークラスとし、`RichIterator`をミックスインとしています。
 

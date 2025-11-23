@@ -11,7 +11,7 @@ prerequisite-knowledge: case-classes
 
 ---
 
-U Scali, operatori su metode. 
+U Scali, operatori su metode.
 Bilo koja metoda koja prima samo jedan parametar može biti korištena kao _infiksni operator_. Npr, `+` se može pozvati s tačka-notacijom:
 ```
 10.+(1)
@@ -23,7 +23,7 @@ Međutim, lakše je čitati kada se napiše kao infiksni operator:
 ```
 
 ## Definisanje i korištenje operatora
-Možete koristiti bilo koji legalni identifikator kao operator. 
+Možete koristiti bilo koji legalni identifikator kao operator.
 To uključuje i imena kao `add` ili simbole kao `+`.
 ```scala mdoc
 case class Vec(x: Double, y: Double) {
@@ -37,15 +37,15 @@ val vector3 = vector1 + vector2
 vector3.x  // 3.0
 vector3.y  // 3.0
 ```
-Klasa `Vec` ima metodu `+` koja se može koristiti za sabiranje  `vector1` i `vector2`. 
+Klasa `Vec` ima metodu `+` koja se može koristiti za sabiranje  `vector1` i `vector2`.
 Koristeći zagrade, možete pisati kompleksne izraze s čitljivom sintaksom.
 
 Slijedi definicija klase `MyBool` koja definiše tri metode `and`, `or`, i `negate`.
 
 ```scala mdoc
 case class MyBool(x: Boolean) {
-  def and(that: MyBool): MyBool = if (x) that else this
-  def or(that: MyBool): MyBool = if (x) this else that
+  infix def and(that: MyBool): MyBool = if (x) that else this
+  infix def or(that: MyBool): MyBool = if (x) this else that
   def negate: MyBool = MyBool(!x)
 }
 ```

@@ -18,7 +18,7 @@ language: ja
 
 `Traversable`、`Iterable`、および `Seq` クラスのほとんどのメソッドに類似するものを Scala のイテレータは提供している。たとえば、与えられた手順をイテレータが返す全ての要素に対して実行する `foreach` メソッドを提供する。 `foreach` を使うことで、先ほどのループは以下のように短縮できる:
 
-    it foreach println
+    it.foreach(println)
 
 例にならって、`foreach`、`map`、`withFilter`、および `flatMap` の代替構文として for 式を使うことができるので、イテレータが返す全ての要素を表示するもう一つの方法として以下のように書ける:
 
@@ -33,7 +33,7 @@ language: ja
     it: Iterator[java.lang.String] = non-empty iterator
     scala> it.map(_.length)
     res1: Iterator[Int] = non-empty iterator
-    scala> res1 foreach println
+    scala> res1.foreach(println)
     1
     6
     2
